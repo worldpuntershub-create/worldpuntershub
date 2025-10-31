@@ -1,0 +1,12 @@
+Render Deployment Guide
+-----------------------
+
+1. Create an account at https://render.com
+2. Create a new Web Service, connect to your GitHub repo or upload the project.
+3. Ensure the service uses Python and set the build command: `pip install -r requirements.txt`
+4. Add environment variables in the Render dashboard:
+   - SMTP_PASSWORD (your Gmail App Password)
+   - ODDS_API_KEY (you can keep the one in config.py or override)
+5. For scheduled daily runs, Render will use the cron_job in render.yaml. Adjust schedule timezone as needed.
+6. Start the service. The demo 'main.py' will run and attempt to send a sample report. For production, replace sample=True with real run.
+7. To secure credentials, remove them from config.py and use Render's environment variable management.

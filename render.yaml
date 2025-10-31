@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: worldpuntershub-bot
+    env: python
+    plan: free
+    buildCommand: "python -m pip install -r requirements.txt"
+    startCommand: "python app.py"
+    autoDeploy: true
+    pullRequestPreviews: false
+    envVars:
+      - key: "PYTHONUNBUFFERED"
+        value: "1"
+  - type: cron_job
+    name: worldpuntershub-daily-run
+    env: python
+    schedule: "0 21 * * *" # 8AM AEDT equals 21:00 UTC in certain offsets; adjust if needed
+    command: "python scheduler/daily_run.py"
+    plan: free
